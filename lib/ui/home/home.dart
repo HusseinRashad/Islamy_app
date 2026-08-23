@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:islamy/ui/hadith/hadith_tab.dart';
-import 'package:islamy/ui/home/quran_tab.dart';
+import 'package:islamy/ui/quran/quran_tab.dart';
 import 'package:islamy/ui/radio/radio_tab.dart';
 import 'package:islamy/ui/sebha/sebha_tab.dart';
 import 'package:islamy/ui/time/time_tab.dart';

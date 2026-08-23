@@ -20,4 +20,5 @@ class AppAssets {
   static const String radioIcon = "assets/icon/icon_radio.svg";
   static const String timeIcon = "assets/icon/icon_time.svg";
   static const String searchIcon = "assets/icon/searchIcon.svg";
+  static const String shape = "assets/images/shape.png";
 }
