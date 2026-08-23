@@ -3,7 +3,8 @@ class AppAssets {
   static const String hadithBackground = "assets/images/hadith_bg.png";
   static const String sebhaBackground = "assets/images/sebha_bg.png";
   static const String radioBackground = "assets/images/radio_bg.png";
-  static const String tasbeehImage = "assets/images/time_bg.png";
+  static const String timeBackground = "assets/images/time_bg.png";
+  static const String quranCard = "assets/images/quranSura.png";
 
   static const String appLogo = "assets/images/logo.png";
 
@@ -18,4 +19,6 @@ class AppAssets {
   static const String quranIcon = "assets/icon/icon_quran.svg";
   static const String radioIcon = "assets/icon/icon_radio.svg";
   static const String timeIcon = "assets/icon/icon_time.svg";
+  static const String searchIcon = "assets/icon/searchIcon.svg";
+  static const String shape = "assets/images/shape.png";
 }
