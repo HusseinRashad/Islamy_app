@@ -1,24 +1,54 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:islamy/ui/hadith/hadith_tab.dart';
+import 'package:islamy/ui/home/quran_tab.dart';
+import 'package:islamy/ui/radio/radio_tab.dart';
+import 'package:islamy/ui/sebha/sebha_tab.dart';
+import 'package:islamy/ui/time/time_tab.dart';
 import 'package:islamy/utils/app_assets.dart';
-import 'package:islamy/utils/app_colors.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  List<Widget> tabs = [
+    QuranTab(),
+    HadithTab(),
+    SebhaTab(),
+    RadioTab(),
+    TimeTab(),
+  ];
+  List<String> tabBg = [
+    AppAssets.quranBackground,
+    AppAssets.hadithBackground,
+    AppAssets.sebhaBackground,
+    AppAssets.radioBackground,
+    AppAssets.timeBackground,
+  ];
+
+  int currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         Image.asset(
-          AppAssets.quranBackground,
+          tabBg[currentIndex],
           width: double.infinity,
           height: double.infinity,
           fit: .fill,
         ),
         Scaffold(
           bottomNavigationBar: BottomNavigationBar(
-            currentIndex: 3,
+            currentIndex: currentIndex,
+            onTap: (value) {
+              currentIndex = value;
+              setState(() {});
+            },
             items: [
               buildNavItem(iconPath: AppAssets.quranIcon, label: 'Quran'),
               buildNavItem(iconPath: AppAssets.hadethIcon, label: 'Hadith'),
@@ -29,7 +59,10 @@ class Home extends StatelessWidget {
           ),
           body: Column(
             crossAxisAlignment: .stretch,
-            children: [Image.asset(AppAssets.appLogo)],
+            children: [
+              Image.asset(AppAssets.appLogo),
+              Expanded(child: tabs[currentIndex]),
+            ],
           ),
         ),
       ],
