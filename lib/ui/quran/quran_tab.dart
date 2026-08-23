@@ -24,7 +24,7 @@ class QuranTab extends StatelessWidget {
           SearchField(),
           const SizedBox(height: 15),
           SizedBox(
-            height: 130,
+            height: height * 0.17,
             child: ListView.separated(
               itemCount: surasList.length,
               scrollDirection: Axis.horizontal,
@@ -33,52 +33,28 @@ class QuranTab extends StatelessWidget {
               },
               itemBuilder: (context, index) {
                 return Container(
-                  width: MediaQuery.sizeOf(context).width * 0.60,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 12,
-                  ),
+                  width: MediaQuery.sizeOf(context).width * 0.65,
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.03),
                   decoration: BoxDecoration(
                     color: AppColors.primaryColor,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            'Al fatiha',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.blackColor,
-                            ),
-                          ),
-                          Text(
-                            'الفاتحة',
-                            style: TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.blackColor,
-                            ),
-                          ),
-                          Text(
-                            '122 verses',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.blackColor,
-                            ),
-                          ),
+                          Text('Al fatiha', style: AppResorces.bold24Black),
+                          Text('الفاتحة', style: AppResorces.bold24Black),
+                          Text('122 verses', style: AppResorces.bold14Black),
                         ],
                       ),
                       Image.asset(
                         AppAssets.quranCard,
-                        height: 90,
-                        fit: BoxFit.fitHeight,
+                        height: height * 0.15,
+                        width: width * 0.35,
                         color: AppColors.blackColor,
                       ),
                     ],
