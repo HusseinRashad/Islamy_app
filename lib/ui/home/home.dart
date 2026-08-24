@@ -33,6 +33,14 @@ class _HomeState extends State<Home> {
   int currentIndex = 0;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    for (String bg in tabBg) {
+      precacheImage(AssetImage(bg), context);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
@@ -40,14 +48,16 @@ class _HomeState extends State<Home> {
           tabBg[currentIndex],
           width: double.infinity,
           height: double.infinity,
-          fit: .fill,
+          fit: BoxFit.fill,
+          gaplessPlayback: true,
         ),
         Scaffold(
           bottomNavigationBar: BottomNavigationBar(
             currentIndex: currentIndex,
             onTap: (value) {
-              currentIndex = value;
-              setState(() {});
+              setState(() {
+                currentIndex = value;
+              });
             },
             items: [
               buildNavItem(iconPath: AppAssets.quranIcon, label: 'Quran'),
@@ -58,10 +68,15 @@ class _HomeState extends State<Home> {
             ],
           ),
           body: Column(
-            crossAxisAlignment: .stretch,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Image.asset(AppAssets.appLogo),
-              Expanded(child: tabs[currentIndex]),
+              Expanded(
+                child: IndexedStack(
+                  index: currentIndex,
+                  children: tabs,
+                ),
+              ),
             ],
           ),
         ),

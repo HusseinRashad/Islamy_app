@@ -5,6 +5,10 @@ class AppAssets {
   static const String radioBackground = "assets/images/radio_bg.png";
   static const String timeBackground = "assets/images/time_bg.png";
   static const String quranCard = "assets/images/quranSura.png";
+  static const String shapeLeft = "assets/images/shape_left_corner.png";
+  static const String shapeRight = "assets/images/shape_right_corner.png";
+  static const String detailButtomImg =
+      "assets/images/img_bottom_decoration.png";
 
   static const String appLogo = "assets/images/logo.png";
 
