@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islamy/ui/home/home.dart';
+import 'package:islamy/ui/quran/sura_details.dart';
 import 'package:islamy/utils/app_routes.dart';
 import 'package:islamy/utils/app_theme.dart';
 
@@ -15,7 +16,10 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Islamy App',
       theme: AppTheme.themeData,
-      routes: {AppRoutes.home: (context) => const Home()},
+      routes: {
+        AppRoutes.home: (context) => const Home(),
+        AppRoutes.suraDetails: (context) => const SuraDetails(),
+      },
       initialRoute: AppRoutes.home,
     );
   }
